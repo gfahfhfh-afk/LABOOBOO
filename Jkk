@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>گالری لبوبو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f2d;
+      direction: rtl;
+      font-family: 'Vazirmatn', sans-serif;
+      color: #fff;
+    }
+    nav {
+      background: #1a1a40;
+      padding: 15px 30px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+    .card {
+      position: relative;
+      background: #232354;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.8);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card h3 {
+      margin: 12px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+    }
+    /* مدال */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-content {
+      margin: 5% auto;
+      display: block;
+      max-width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.8);
+      animation: zoom 0.3s;
+    }
+    @keyframes zoom {
+      from {transform: scale(0.5);}
+      to {transform: scale(1);}
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: #fff;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1a1a40;
+      color: #bbb;
+      font-size: 14px;
+      margin-top: 20px;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>گالری لبوبو</h1>
+  </nav>
+
+  <section class="gallery">
+    <div class="card" onclick="openModal(this)">
+      <img src="https://uploadkon.ir/uploads/f49903_25Gemini-Generated-Image-of44vmof44vmof44.png" alt="لبوبو گاوی بنفش">
+      <h3>لبوبو گاوی بنفش</h3>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="https://uploadkon.ir/uploads/a8f103_25Gemini-Generated-Image-xvi6krxvi6krxvi6.png" alt="لبوبو دریا">
+      <h3>لبوبو دریا</h3>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="https://uploadkon.ir/uploads/86cf03_25unnamed.png" alt="لبوبو آفتاب">
+      <h3>لبوبو آفتاب</h3>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="https://uploadkon.ir/uploads/db4b03_25Gemini-Generated-Image-wqygw2wqygw2wqyg.png" alt="لبوبو آر جی بی">
+      <h3>لبوبو آر جی بی</h3>
+    </div>
+  </section>
+
+  <!-- مدال -->
+  <div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <footer>
+    &copy; 2025 گالری لبوبو
+  </footer>
+
+  <script>
+    function openModal(card) {
+      const modal = document.getElementById("myModal");
+      const modalImg = document.getElementById("modalImage");
+      modal.style.display = "block";
+      modalImg.src = card.querySelector("img").src;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("myModal");
+      modal.style.display = "none";
+    }
+
+    // بستن مدال با کلیک خارج از تصویر
+    window.onclick = function(event) {
+      const modal = document.getElementById("myModal");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
